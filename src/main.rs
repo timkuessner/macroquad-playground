@@ -1,15 +1,20 @@
 use macroquad::prelude::*;
 
-#[macroquad::main("MyGame")]
+mod game;
+use game::Game;
+
+#[macroquad::main("My game")]
 async fn main() {
+    let mut game = Game::new();
+
     loop {
-        clear_background(RED);
+        let dt = get_frame_time();
 
-        draw_line(40.0, 40.0, 100.0, 200.0, 15.0, BLUE);
-        draw_rectangle(screen_width() / 2.0 - 60.0, 100.0, 120.0, 60.0, GREEN);
+        game.update(dt);
 
-        draw_text("Hello, Macroquad!", 20.0, 20.0, 30.0, DARKGRAY);
+        clear_background(BLACK);
+        game.draw();
 
-        next_frame().await
+        next_frame().await;
     }
 }
